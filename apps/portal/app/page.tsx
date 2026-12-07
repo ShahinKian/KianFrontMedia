@@ -1,0 +1,2 @@
+import {SlideForm,MovieShelf} from "../components/discovery";
+export default function Page(){return <><SlideForm items={[]}/><section className="container kian-message"><h2>مرکز رسانه شما</h2><p>برای مشاهده محتوای مجاز، وارد حساب شوید. اتصال حساب و کتابخانه در بسته بعدی تکمیل می‌شود.</p></section><MovieShelf title="جدیدترین فیلم‌ها" kind="Video" items={[]}/><MovieShelf title="محبوب‌ترین محتوا" items={[]}/><MovieShelf title="برنامه‌های صوتی" kind="Audio" items={[]}/></>}
