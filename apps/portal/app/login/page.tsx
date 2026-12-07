@@ -1,2 +1,4 @@
-import Link from "next/link";
-export default function Page(){return <section className="container kian-message"><h1>ورود به KIAN PLAY</h1><p>ورود مستقل مخاطبان در بسته اتصال پورتال به سرویس هویت پیاده‌سازی می‌شود. در حال حاضر اطلاعات حساب دریافت نمی‌شود.</p><Link className="theme-btn" href="/">بازگشت به خانه</Link></section>}
+"use client";
+import {useActionState,useState} from "react";
+import {login} from "../actions";
+export default function Page(){const [state,action,pending]=useActionState(login,{error:""});const [visible,setVisible]=useState(false);return <section className="container kian-message"><h1>ورود به KIAN PLAY</h1><form action={action} className="kian-form"><label>نام کاربری<input name="username" required maxLength={200} autoComplete="username"/></label><label>رمز عبور<input name="password" type={visible?"text":"password"} required maxLength={1024} autoComplete="current-password"/></label><button type="button" className="kian-small" onClick={()=>setVisible(!visible)}>{visible?"پنهان کردن رمز":"نمایش رمز"}</button>{state.error&&<p role="alert">{state.error}</p>}<button className="theme-btn" disabled={pending}>{pending?"در حال ورود…":"ورود"}</button></form></section>}
