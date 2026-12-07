@@ -1,0 +1,11 @@
+{
+  "name": "kianfrontmedia",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev": "pnpm --filter @kian/portal dev",
+    "start": "pnpm --filter @kian/portal start",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm --filter @kian/portal build"
+  }
+}
