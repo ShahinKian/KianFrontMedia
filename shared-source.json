@@ -1,7 +1,7 @@
 {
   "repository": "ShahinKian/KianFrontShared",
-  "commit": "696242da52d1be6c3aca13413ccfb58a1459a7d5",
+  "commit": "940e47aab7dca05495ede154e2eb64690b17a088",
   "version": "0.1.0",
-  "playerVersion": "0.3.0",
+  "playerVersion": "0.4.0",
   "mode": "vendored-reviewed-snapshot"
 }

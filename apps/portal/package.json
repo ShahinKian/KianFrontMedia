@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mts"
+    "test": "node --experimental-strip-types --test tests/*.test.mts",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "next": "16.1.6",
@@ -23,6 +24,7 @@
     "typescript": "5.9.3",
     "@types/node": "22.15.3",
     "@types/react": "19.2.2",
-    "@types/react-dom": "19.2.2"
+    "@types/react-dom": "19.2.2",
+    "@playwright/test": "1.56.1"
   }
 }
