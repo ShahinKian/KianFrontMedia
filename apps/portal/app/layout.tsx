@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import "@fontsource-variable/vazirmatn";
 import "./bootstrap.css";
 import "./template.css";
+import "@kian/player/styles.css";
 import "./globals.css";
 import {readSession} from "../lib/session";
 import Header from "../components/header";

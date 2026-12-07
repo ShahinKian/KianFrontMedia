@@ -15,7 +15,8 @@
     "lucide-react": "0.482.0",
     "@fontsource-variable/vazirmatn": "5.2.6",
     "@kian/ui": "workspace:*",
-    "server-only": "0.0.1"
+    "server-only": "0.0.1",
+    "@kian/player": "workspace:*"
   },
   "devDependencies": {
     "typescript": "5.9.3",
