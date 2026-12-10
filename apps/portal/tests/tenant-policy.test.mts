@@ -1,0 +1,5 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {tenantAllowed,trustedCoverUrl} from "../lib/tenant-policy.ts";
+test("dedicated portal denies missing or mismatched tenant",()=>{assert.equal(tenantAllowed(false,null,"a"),true);assert.equal(tenantAllowed(true,null,"a"),false);assert.equal(tenantAllowed(true,"a",undefined),false);assert.equal(tenantAllowed(true,"a","b"),false);assert.equal(tenantAllowed(true,"A","a"),true)});
+test("cover links require exact HTTPS host and signed query",()=>{const h="storage.example.com";assert.equal(trustedCoverUrl("https://storage.example.com/cover?sig=x",h),"https://storage.example.com/cover?sig=x");for(const u of ["http://storage.example.com/a?sig=x","https://storage.example.com.evil.test/a?sig=x","https://user@storage.example.com/a?sig=x","https://storage.example.com/a","https://storage.example.com:8443/a?sig=x","https://storage.example.com/a?sig=x#fragment"])assert.equal(trustedCoverUrl(u,h),null);assert.equal(trustedCoverUrl("https://storage.example.com/a?sig=x",""),null)});
