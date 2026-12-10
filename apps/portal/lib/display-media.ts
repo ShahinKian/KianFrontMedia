@@ -1,0 +1,2 @@
+export function durationLabel(ms:number|null,locale:string,units:{hour:string;minute:string}){if(ms===null||!Number.isFinite(ms)||ms<0)return "";const minutes=Math.max(1,Math.ceil(ms/60000));const f=new Intl.NumberFormat(locale);const h=Math.floor(minutes/60),m=minutes%60;return h?f.format(h)+" "+units.hour+(m?" "+f.format(m)+" "+units.minute:""):f.format(minutes)+" "+units.minute}
+export function mediaCategory(kind:string){return kind==="Audio"?"audio":kind==="Video"?"video":"other"}
