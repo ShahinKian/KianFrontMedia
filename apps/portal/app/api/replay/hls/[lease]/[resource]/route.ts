@@ -1,0 +1,6 @@
+import {api} from "../../../../../../lib/session";
+import {scoped,json} from "../../../../../../lib/playback";
+import {openReplay} from "../../../../../../lib/replay-lease";
+import {replayResource} from "../../../../../../lib/replay-validation";
+import {replayPath} from "../../../../../../lib/replay";
+export async function GET(request:Request,{params}:{params:Promise<{lease:string;resource:string}>}){if(process.env.KIAN_REPLAY_ENABLED!=="true")return json({},404);const s=await scoped();if(!s)return json({},401);const {lease,resource}=await params,g=openReplay(lease,s);if(!g)return json({},403);if(!replayResource(resource,g.kind)||request.headers.has("range")||request.headers.get("sec-fetch-site")==="cross-site"||new URL(request.url).search)return json({},400);try{const r=await api(replayPath(g.tenant,g.channel)+"/"+g.recording+"/hls/"+resource,"GET",undefined,s.access);if(!r.ok)return json({},r.status);const type=r.headers.get("content-type")??"";if(resource.endsWith(".m3u8")?!/^application\/(vnd\.apple\.mpegurl|x-mpegurl)(;|$)/i.test(type):!/^video\/mp2t(;|$)/i.test(type))return json({},502);return new Response(r.body,{headers:{"Content-Type":type,"Cache-Control":"private, no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}})}catch{return json({},502)}}
