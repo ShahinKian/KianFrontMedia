@@ -20,6 +20,7 @@ jobs:
       - run: corepack enable
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm typecheck
+      - run: pnpm --filter @kian/ui test
       - run: pnpm --filter @kian/player test
       - run: pnpm --filter @kian/portal test
       - run: pnpm build
