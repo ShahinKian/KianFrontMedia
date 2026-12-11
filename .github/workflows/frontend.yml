@@ -24,7 +24,19 @@ jobs:
       - run: pnpm --filter @kian/player test
       - run: pnpm --filter @kian/portal test
       - run: pnpm build
-      - run: pnpm --filter @kian/portal exec playwright install --with-deps chromium
+      # Browser dependencies are Ubuntu packages; do not let unrelated vendor
+      # repositories block apt update on the hosted runner.
+      - name: Install Chromium and browser dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+          test -s "$ubuntu_sources"
+          isolated_sources="$(mktemp -d)"
+          trap 'sudo rm -f /etc/apt/apt.conf.d/99-kian-browser-sources; rm -rf "$isolated_sources"' EXIT
+          cp "$ubuntu_sources" "$isolated_sources/ubuntu.sources"
+          printf 'Dir::Etc::sourcelist "/dev/null";\nDir::Etc::sourceparts "%s";\nAcquire::Retries "3";\n' "$isolated_sources" | sudo tee /etc/apt/apt.conf.d/99-kian-browser-sources >/dev/null
+          pnpm --filter @kian/portal exec playwright install --with-deps chromium
       - run: pnpm --filter @kian/portal test:browser
       - uses: actions/upload-artifact@v4
         if: failure()
