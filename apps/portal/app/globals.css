@@ -53,3 +53,5 @@ body,body *{font-family:"Vazirmatn Variable",sans-serif}body{background:var(--bo
 @media(prefers-reduced-motion:reduce){.kian-skeleton{animation:none}.kian-hub-grid>a:hover{transform:none}}
 
 .kian-replay-section{margin-block:28px;border-top:1px solid #64748b55;padding-top:24px}.kian-replay-player{display:grid;gap:12px;margin-block:20px}.kian-replay-player>.k-button{justify-self:start}
+
+.kian-replay-programme{margin-block:24px;padding-block:12px;border-block-end:1px solid #64748b44}.kian-replay-programme h3{margin-block:8px;font-size:1.15rem}

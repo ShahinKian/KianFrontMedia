@@ -1,0 +1,1 @@
+Groups already authorized archive excerpts against the existing channel EPG by unique time overlap. Ambiguous and unmatched excerpts remain separate; no new authorization, no complete programme claim. Backend per-resource authorization unchanged. EPG snapshot may be incomplete. Browser/deployed replay verification pending.

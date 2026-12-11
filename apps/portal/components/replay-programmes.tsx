@@ -1,0 +1,6 @@
+import Link from "next/link";
+import {groupReplay} from "../lib/replay-programmes";
+import type {ReplayItem} from "../lib/replay-validation";
+import type {Program} from "../lib/live";
+import {tr,formatDate,type Preferences} from "../lib/localization";
+export function ReplayProgrammes({items,programmes,id,page,p}:{items:ReplayItem[];programmes:Program[];id:string;page:number;p:Preferences}){const t=(f:string,e:string,a:string)=>tr(p.locale,f,e,a),g=groupReplay(items,programmes);const cards=(rows:ReplayItem[])=><div className="kian-live-grid">{rows.map(x=><Link className="kian-live-card" key={x.id} href={"/live/"+id+"/replay/"+x.id+"?page="+page}><strong>{formatDate(x.startedUtc,p)}</strong><p>{formatDate(x.endedUtc,p)}</p><small>{t("بازپخش قطعه","Play excerpt","إعادة المقطع")}</small></Link>)}</div>;return <>{g.groups.map(x=><section className="kian-replay-programme" key={x.programme.id}><h3>{x.programme.title}</h3><p>{t("هم‌پوشانی زمانی با برنامه؛ ضبط کامل تأیید نشده است.","Time overlap only; complete programme not verified.","تداخل زمني فقط؛ لم يتم التحقق من البرنامج الكامل.")}</p>{cards(x.items)}</section>)}{g.unmatched.length>0&&<section className="kian-replay-programme"><h3>{t("قطعه‌های بدون تطبیق قطعی","Excerpts without unique schedule match","مقاطع دون تطابق زمني وحيد")}</h3>{cards(g.unmatched)}</section>}</>}

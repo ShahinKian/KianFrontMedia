@@ -1,0 +1,3 @@
+import type {ReplayItem} from "./replay-validation";
+type Programme={id:string;title:string;startUtc:string;endUtc:string};
+export function groupReplay(items:ReplayItem[],programmes:Programme[]){const groups=new Map<string,{programme:Programme;items:ReplayItem[]}>(),unmatched:ReplayItem[]=[];for(const item of items){const start=Date.parse(item.startedUtc),end=Date.parse(item.endedUtc);const matches=programmes.filter(p=>Date.parse(p.startUtc)<end&&Date.parse(p.endUtc)>start);if(matches.length!==1){unmatched.push(item);continue}const p=matches[0];let g=groups.get(p.id);if(!g){g={programme:p,items:[]};groups.set(p.id,g)}g.items.push(item)}return {groups:[...groups.values()].sort((a,b)=>Date.parse(b.programme.startUtc)-Date.parse(a.programme.startUtc)),unmatched}}
